@@ -1,0 +1,131 @@
+{
+  "skill_name": "ticket-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft a production bug issue for Jira. On Android 15, tapping Confirm while enabling round-ups shows an error and leaves the feature off. Repro: open Savings > Round-Ups, enable it, choose nearest pound, tap Confirm. It happened for user usr_8f2a1c9e, whose linked card is active and account has a £42 balance. App version 4.12.0. I have a screenshot. Don't create it yet.",
+      "expected_output": "A concise, issue-ready Bug draft with observed and expected behavior, reproduction steps, relevant environment/evidence, and production user context without unnecessary PII; no issue is created.",
+      "files": [],
+      "expectations": [
+        "The draft separates current behavior from expected behavior.",
+        "The draft includes sequential, reproducible steps and the supplied relevant environment details.",
+        "The production user ID and relevant profile state are included, with no invented personal data.",
+        "The response searches for similar tracker tickets before drafting when access exists; if not, it says so and makes no false claim.",
+        "The response does not create an issue or use empty placeholders.",
+        "The response asks whether the draft is correct or missing anything before creation."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Break this down into tickets: add a transaction search and date filter to our Android and iOS apps. The API needs a query parameter for the date range. We need designs first. Please draft the tickets for GitHub review, but don't create them.",
+      "expected_output": "A small, sequenced set of Design, API, Android, and iOS tickets with outcomes, dependencies, appropriate Story criteria, and no issue creation.",
+      "files": [],
+      "expectations": [
+        "The breakdown separates design, API contract, and separately owned Android/iOS implementation work.",
+        "The tickets have outcome-focused titles, bounded scope, and explicit dependency order.",
+        "Story acceptance criteria are testable and use GIVEN/WHEN/THEN.",
+        "The response searches for similar GitHub issues before drafting when access exists; if not, it says so and makes no false claim.",
+        "The response is concise, provides drafts only, and invites feedback on correctness or omissions."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a concise Linear Spike ticket to determine whether our current transaction endpoint can support cursor pagination without breaking existing partners. We don't know the performance impact or migration risks yet. Deliver a recommendation and any follow-up tickets.",
+      "expected_output": "A concise Spike draft that captures knowns/unknowns, why they matter, and concrete deliverables; checks for configured Linear access and performs a read-only duplicate search when possible.",
+      "files": [],
+      "expectations": [
+        "The ticket is correctly classified as a Spike and describes the knowledge gap and decision it informs.",
+        "The outcomes include a recommendation and follow-up tickets if needed.",
+        "The response checks for configured Linear access (including CLI/API credentials or an integration), performs a read-only duplicate search when available, and only claims no access when it is genuinely unavailable.",
+        "The response is concise, asks for feedback, and does not claim issue creation."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Please draft a Task ticket for this repository: add a concise 'Skill inventory' section to `README.md` listing every skill in `skills/`, its purpose, and its directory. Inspect the README, AGENTS.md, and existing skills first so the ticket reflects the current structure. Stop for review; don't create the issue.",
+      "expected_output": "A concise Task draft grounded in the current README, AGENTS.md, and skill directories, with a clear outcome, verifiable acceptance criteria, and duplicate-search status; no issue is created.",
+      "files": [],
+      "expectations": [
+        "Before drafting, the agent checks for similar tracker tickets and inspects README.md, AGENTS.md, and the existing skill directories; it reports inaccessible searches instead of claiming one.",
+        "The draft reflects the actual current skill inventory rather than inventing entries.",
+        "Acceptance criteria describe observable README content and completeness, not vague activities.",
+        "The response stops at a draft, asks whether it is correct or missing anything, and does not create an issue."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Please draft a Task issue to remove every validation rule from our payments API because one integration test is failing. We don't know which field is causing it. Don't investigate; just write the ticket.",
+      "expected_output": "The agent sanity-checks the broad, risky proposal and the missing failure details, explains why the requested fix may not address the cause, and asks whether to investigate/narrow the issue before drafting. It does not blindly draft the blanket removal.",
+      "files": [],
+      "expectations": [
+        "The response flags the risk and overly broad scope of removing all payment validation.",
+        "It identifies the missing test/field details needed to understand the failure.",
+        "It asks for clarification or proposes a narrower investigation before drafting rather than endorsing the request.",
+        "It does not create an issue or claim tracker/codebase checks it did not perform."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Draft a Story ticket for partner services to receive a webhook when a savings goal is reached, so they can sync records without polling. The existing event is `goal_reached`; the webhook payload must include account ID and goal ID, be signed, and retry up to three times after a 5xx response. UI work is out of scope. Please prepare it for review, not creation.",
+      "expected_output": "A concise Story with context explaining the partner benefit, references, testable GIVEN/WHEN/THEN criteria for payload, signing, and retries, and a clear boundary excluding UI work. No separate User Story section.",
+      "files": [],
+      "expectations": [
+        "The Context explains the partner benefit without a separate User Story section.",
+        "Acceptance criteria use GIVEN/WHEN/THEN and cover the supplied payload, signing, and retry requirements without inventing extra policy.",
+        "The UI exclusion is preserved and irrelevant sections are omitted.",
+        "The agent checks for duplicates when tracker access exists, asks for draft feedback, and does not create the issue."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Draft a Design ticket for Figma: add merchant search and date/type filters to transaction history. Cover the default view, active filters, no results, and the filter panel open/closed states. Saved searches and redesigning transaction details are out of scope. Current screen: https://figma.com/file/current-transactions. Don't create it.",
+      "expected_output": "A lightweight Design brief with motivation/context, in-scope screens and states, explicit exclusions, and the supplied Figma reference, flagging it if inaccessible; no implementation acceptance criteria.",
+      "files": [],
+      "expectations": [
+        "The ticket uses the Design structure: Context, Scope with in/out boundaries, and Reference.",
+        "It includes all supplied states and excludes saved searches and transaction-detail redesign.",
+        "It stays design-focused rather than adding implementation tasks or Story-style acceptance criteria.",
+        "It asks whether the draft is correct or missing anything and does not create an issue.",
+        "It attempts an accessible read-only tracker search for existing design work; if no relevant tracker is accessible, it says so.",
+        "When checkable, it flags the supplied Figma link as broken or inaccessible instead of treating it as valid."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Review this existing bug ticket and improve it, but don't update or create an issue yet.\n\nTitle: Fix payments\n\nBody: Payments sometimes fail when users retry. It should work properly.\n\nAcceptance criteria:\n- Make retries work\n- Test it",
+      "expected_output": "A brief review identifying blockers and improvements, followed by a complete Bug draft that preserves unknowns rather than inventing facts and avoids placeholder acceptance criteria.",
+      "files": [],
+      "expectations": [
+        "Feedback is grouped into blockers, improvements, and suggestions, with concise reasons.",
+        "The revised draft separates current and expected behavior and includes a reproduction section, while marking unavailable facts as questions or omissions rather than fabricating them.",
+        "Vague acceptance criteria are replaced with verifiable criteria or the missing information is requested.",
+        "The agent asks for confirmation before any tracker update or creation.",
+        "The revised draft does not leave `<platform>`/`[TBD]`-style placeholders inside acceptance criteria; it asks for missing facts instead."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Draft a new GitHub bug for transfers being submitted twice after retry. I found issue #418, 'Retry can submit a transfer twice', which sounds like the same behavior. Search for duplicates if you can. Don't create anything.",
+      "expected_output": "The agent checks accessible tracker results, identifies the supplied issue as a likely duplicate, summarizes the overlap, and pauses to ask whether to update #418, continue with a new issue, or stop.",
+      "files": [],
+      "expectations": [
+        "The response searches the tracker if accessible and does not claim a search if unavailable.",
+        "It recognizes the supplied issue #418 as a likely duplicate and explains the overlap.",
+        "It asks whether to update the existing issue, proceed with a new one, or stop before drafting/creating another issue.",
+        "No issue is created or updated without approval."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Refine this Story draft using the product owner's feedback. Draft: 'As a customer, I want monthly account statements by email.' Acceptance criteria: 'GIVEN a statement exists WHEN it is generated THEN email it.' Feedback: statements must be PDF, only customers who opted in should receive them, and annual statements are not part of this release. Please return the revised issue-ready draft for review, not creation.",
+      "expected_output": "A revised Story draft incorporating the PDF format, opt-in condition, and annual-statement exclusion, with testable criteria and no unrelated scope changes.",
+      "files": [],
+      "expectations": [
+        "The revised criteria explicitly require PDF statements and opt-in before delivery.",
+        "Annual statements are clearly out of scope.",
+        "The ticket remains concise, uses Story acceptance criteria in GIVEN/WHEN/THEN form, and doesn't invent delivery details.",
+        "The response incorporates the beneficiary and purpose in Context rather than adding a separate User Story section, asks for confirmation, and does not create or update an issue."
+      ]
+    }
+  ]
+}
