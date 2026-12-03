@@ -1,0 +1,23 @@
+{
+  "skill_name": "figcraft-macos",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Open FigCraft and make me a simple sign-in screen for a phone: title, email field, password field and a primary button. Save it as signin.figcraft in ~/Designs.",
+      "expected_output": "The agent warns about closing open FigCraft instances, closes them, starts FigCraft with --control 7979, connects the figcraft MCP server with --attach 7979, builds the screen through the MCP tools, saves ~/Designs/signin.figcraft, and leaves the app open with the design visible.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "figcraft-cli isn't installed on my new Mac. Set it up so you can use it, then tell me what version you installed.",
+      "expected_output": "The agent downloads figcraft-cli-<version>-macos-universal.zip matching the installed app from the GitHub releases, extracts it into ~/.figcraft/cli, puts figcraft-cli on PATH, verifies the version, and reports it.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The FigCraft tools aren't showing up in your tool list even though FigCraft is open. Fix it.",
+      "expected_output": "The agent checks the harness MCP configuration (opencode mcp add / claude mcp add with figcraft-cli mcp --attach 7979), adds or repairs the entry, explains that the app must listen first, reloads the server/session, and verifies with a read-only FigCraft call.",
+      "files": []
+    }
+  ]
+}
