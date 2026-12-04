@@ -12,9 +12,9 @@ Use for a distinct capability or improvement that benefits a person, partner, or
 - [Relevant design, API contract, docs, or related issue]
 
 ## Acceptance Criteria
-- **GIVEN** [precondition],
-  **WHEN** [action or event],
-  **THEN** [observable outcome].
+- **GIVEN** [precondition],\
+  **WHEN** [action or event],\
+  **THEN** [observable outcome].\
 
 ## Out of Scope
 [Boundaries or related work, when needed]
