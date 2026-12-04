@@ -12,7 +12,7 @@ Use for internal, technical, or operational work that enables or maintains funct
 - [Relevant docs, architecture, API contract, or related issue]
 
 ## Acceptance Criteria
-- [Observable condition that must be true when complete]
+- [ ] [Observable condition that must be true when complete]
 
 ## Out of Scope
 [Boundaries or related work, when needed]
