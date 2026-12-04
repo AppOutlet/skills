@@ -12,7 +12,7 @@ Use for a distinct capability or improvement that benefits a person, partner, or
 - [Relevant design, API contract, docs, or related issue]
 
 ## Acceptance Criteria
-- **GIVEN** [precondition],\
+- [ ] **GIVEN** [precondition],\
   **WHEN** [action or event],\
   **THEN** [observable outcome].\
 
